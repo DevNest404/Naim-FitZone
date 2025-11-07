@@ -3,126 +3,119 @@ import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
 import { Textarea } from "@/components/ui/textarea";
-import { Card } from "@/components/ui/card";
-import { Phone, Mail, MapPin, Clock } from "lucide-react";
 import { useToast } from "@/hooks/use-toast";
+import { useState } from "react";
+import { CheckCircle2 } from "lucide-react";
 
 const Contact = () => {
   const { toast } = useToast();
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
+    setIsSubmitted(true);
     toast({
       title: "Message envoyé!",
       description: "Nous vous répondrons dans les plus brefs délais.",
     });
   };
 
+  if (isSubmitted) {
+    return (
+      <div className="min-h-screen flex flex-col">
+        <Header />
+        
+        <main className="flex-1 flex items-center justify-center px-4 pt-20">
+          <div className="text-center max-w-2xl">
+            <div className="mb-8">
+              <CheckCircle2 className="h-24 w-24 text-primary mx-auto mb-6" />
+              <h1 className="text-4xl md:text-5xl font-bold mb-4">
+                <span className="text-foreground">Ton message a bien été envoyé </span>
+                <span className="text-primary">✓</span>
+              </h1>
+            </div>
+            <p className="text-xl text-foreground/80 mb-8">
+              contacterons bientôt pour t'aider à atteindre tes objectifs sportifs !
+            </p>
+            <Button 
+              onClick={() => setIsSubmitted(false)}
+              className="bg-primary hover:bg-primary/90 text-primary-foreground"
+            >
+              Envoyer un autre message
+            </Button>
+          </div>
+        </main>
+
+        <Footer />
+      </div>
+    );
+  }
+
   return (
-    <div className="min-h-screen">
+    <div className="min-h-screen flex flex-col">
       <Header />
       
-      <main className="container mx-auto px-4 pt-32 pb-20">
-        <div className="max-w-5xl mx-auto">
-          <h1 className="text-5xl font-bold mb-4">
-            <span className="text-foreground">Contactez</span>
-            <span className="text-primary"> Naim FitZone</span>
-          </h1>
-          <p className="text-xl text-foreground/70 mb-12">
-            Nous sommes là pour répondre à toutes vos questions
-          </p>
+      <main className="flex-1 pt-32 pb-20 px-4">
+        <div className="container mx-auto max-w-6xl">
+          <div className="grid md:grid-cols-2 gap-12 items-center">
+            {/* Left Side - Text */}
+            <div>
+              <h1 className="text-4xl md:text-5xl font-bold mb-6">
+                <span className="text-foreground">Contactez nous</span>
+              </h1>
+              <h2 className="text-3xl md:text-4xl font-bold mb-6">
+                <span className="text-foreground">Pour </span>
+                <span className="text-primary">plus</span>
+                <span className="text-foreground"> d'information !</span>
+              </h2>
+              <p className="text-lg text-foreground/70">
+                Nous sommes fiers de créer une atmosphère conviviale et d'encourager l'esprit de communauté.
+              </p>
+            </div>
 
-          <div className="grid md:grid-cols-2 gap-8">
-            {/* Contact Form */}
-            <Card className="bg-card border-border p-8">
-              <h2 className="text-2xl font-bold mb-6">Envoyez-nous un message</h2>
+            {/* Right Side - Form */}
+            <div className="bg-card/30 backdrop-blur-sm border border-border rounded-2xl p-8">
               <form onSubmit={handleSubmit} className="space-y-4">
-                <div>
-                  <label className="block text-sm font-medium mb-2">Nom complet</label>
+                <div className="grid grid-cols-2 gap-4">
                   <Input
-                    placeholder="Votre nom"
-                    className="bg-muted border-border"
+                    placeholder="Nom"
+                    className="bg-background/50 border-border rounded-full px-6 py-6 text-foreground placeholder:text-foreground/50"
+                    required
+                  />
+                  <Input
+                    placeholder="Prénom"
+                    className="bg-background/50 border-border rounded-full px-6 py-6 text-foreground placeholder:text-foreground/50"
                     required
                   />
                 </div>
-                <div>
-                  <label className="block text-sm font-medium mb-2">Email</label>
-                  <Input
-                    type="email"
-                    placeholder="votre@email.com"
-                    className="bg-muted border-border"
-                    required
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium mb-2">Téléphone</label>
-                  <Input
-                    type="tel"
-                    placeholder="+212 6 00 00 00 00"
-                    className="bg-muted border-border"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium mb-2">Message</label>
-                  <Textarea
-                    placeholder="Votre message..."
-                    className="bg-muted border-border min-h-[120px]"
-                    required
-                  />
-                </div>
-                <Button type="submit" className="w-full bg-primary hover:bg-primary/90 text-primary-foreground">
-                  Envoyer le message
+                <Input
+                  type="email"
+                  placeholder="Email"
+                  className="bg-background/50 border-border rounded-full px-6 py-6 text-foreground placeholder:text-foreground/50"
+                  required
+                />
+                <Input
+                  type="tel"
+                  placeholder="Téléphone"
+                  className="bg-background/50 border-border rounded-full px-6 py-6 text-foreground placeholder:text-foreground/50"
+                />
+                <Input
+                  placeholder="Objet"
+                  className="bg-background/50 border-border rounded-full px-6 py-6 text-foreground placeholder:text-foreground/50"
+                  required
+                />
+                <Textarea
+                  placeholder="Message"
+                  className="bg-background/50 border-border rounded-3xl px-6 py-4 text-foreground placeholder:text-foreground/50 min-h-[120px]"
+                  required
+                />
+                <Button 
+                  type="submit" 
+                  className="w-full bg-primary hover:bg-primary/90 text-primary-foreground rounded-full py-6 text-lg font-bold"
+                >
+                  Envoyer
                 </Button>
               </form>
-            </Card>
-
-            {/* Contact Info */}
-            <div className="space-y-6">
-              <Card className="bg-card border-border p-6">
-                <div className="flex items-start gap-4">
-                  <Phone className="h-6 w-6 text-primary flex-shrink-0 mt-1" />
-                  <div>
-                    <h3 className="font-bold mb-1">Téléphone</h3>
-                    <p className="text-foreground/70">+212 6 44 00 55 48</p>
-                    <p className="text-sm text-foreground/50 mt-1">Lun-Sam 9h-20h</p>
-                  </div>
-                </div>
-              </Card>
-
-              <Card className="bg-card border-border p-6">
-                <div className="flex items-start gap-4">
-                  <Mail className="h-6 w-6 text-primary flex-shrink-0 mt-1" />
-                  <div>
-                    <h3 className="font-bold mb-1">Email</h3>
-                    <p className="text-foreground/70">naimfitzone@gmail.com</p>
-                    <p className="text-sm text-foreground/50 mt-1">Réponse sous 24h</p>
-                  </div>
-                </div>
-              </Card>
-
-              <Card className="bg-card border-border p-6">
-                <div className="flex items-start gap-4">
-                  <MapPin className="h-6 w-6 text-primary flex-shrink-0 mt-1" />
-                  <div>
-                    <h3 className="font-bold mb-1">Adresse</h3>
-                    <p className="text-foreground/70">Casablanca, Maroc</p>
-                  </div>
-                </div>
-              </Card>
-
-              <Card className="bg-card border-border p-6">
-                <div className="flex items-start gap-4">
-                  <Clock className="h-6 w-6 text-primary flex-shrink-0 mt-1" />
-                  <div>
-                    <h3 className="font-bold mb-1">Horaires d'ouverture</h3>
-                    <div className="text-foreground/70 space-y-1">
-                      <p>Lundi - Vendredi: 9h - 20h</p>
-                      <p>Samedi: 10h - 18h</p>
-                      <p>Dimanche: Fermé</p>
-                    </div>
-                  </div>
-                </div>
-              </Card>
             </div>
           </div>
         </div>

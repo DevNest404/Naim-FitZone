@@ -2,7 +2,14 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
-import { Check, X, Star } from "lucide-react";
+import { Check, X, Star, PartyPopper } from "lucide-react";
+import { useState } from "react";
+import {
+  Dialog,
+  DialogContent,
+  DialogHeader,
+  DialogTitle,
+} from "@/components/ui/dialog";
 
 const plans = [
   {
@@ -56,6 +63,18 @@ const plans = [
 ];
 
 const Entrainement = () => {
+  const [selectedPlan, setSelectedPlan] = useState<typeof plans[0] | null>(null);
+  const [showConfirmation, setShowConfirmation] = useState(false);
+
+  const handleSubscribe = (plan: typeof plans[0]) => {
+    setSelectedPlan(plan);
+  };
+
+  const handleConfirm = () => {
+    setSelectedPlan(null);
+    setShowConfirmation(true);
+  };
+
   return (
     <div className="min-h-screen">
       <Header />
@@ -85,7 +104,7 @@ const Entrainement = () => {
                 <div className="flex items-baseline gap-1 mb-2">
                   <span className="text-sm text-muted-foreground">€</span>
                   <span className="text-3xl font-bold">{plan.price}</span>
-                  <span className="text-muted-foreground">€/mois</span>
+                  {plan.price !== "Sur demande" && <span className="text-muted-foreground">€/mois</span>}
                 </div>
               </div>
 
@@ -111,6 +130,7 @@ const Entrainement = () => {
               <p className="text-sm text-muted-foreground mb-6">{plan.description}</p>
 
               <Button 
+                onClick={() => handleSubscribe(plan)}
                 className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold"
               >
                 Subscribe
@@ -119,6 +139,68 @@ const Entrainement = () => {
           ))}
         </div>
       </main>
+
+      {/* Subscription Modal */}
+      <Dialog open={!!selectedPlan} onOpenChange={() => setSelectedPlan(null)}>
+        <DialogContent className="bg-card border-border max-w-2xl">
+          <DialogHeader>
+            <DialogTitle className="text-3xl font-bold text-center mb-4">
+              <span className="text-foreground">Bienvenue dans la team</span>
+              <br />
+              <span className="text-foreground">Naim FitZone ! </span>
+              <span className="text-primary">💪</span>
+            </DialogTitle>
+          </DialogHeader>
+          
+          <div className="space-y-6">
+            <div className="text-center">
+              <p className="text-xl mb-4">
+                <span className="text-foreground">Votre abonnement </span>
+                <span className="text-primary font-bold">{selectedPlan?.name}</span>
+                <span className="text-foreground"> est maintenant actif.</span>
+              </p>
+              
+              <div className="space-y-3 text-left max-w-md mx-auto">
+                <p className="flex items-start gap-2">
+                  <span className="text-primary">💎</span>
+                  <span>Vous pouvez dès maintenant accéder à vos programmes et suivre vos entraînements.</span>
+                </p>
+                <p className="flex items-start gap-2">
+                  <span className="text-primary">💎</span>
+                  <span>Un coach vous contactera prochainement pour personnaliser votre plan.</span>
+                </p>
+              </div>
+              
+              <p className="text-lg mt-6 font-semibold">
+                Restez motivé... votre évolution commence ici !
+              </p>
+            </div>
+
+            <Button 
+              onClick={handleConfirm}
+              className="w-full bg-primary hover:bg-primary/90 text-primary-foreground font-bold py-6 text-lg"
+            >
+              D'accord
+            </Button>
+          </div>
+        </DialogContent>
+      </Dialog>
+
+      {/* Confirmation Modal */}
+      <Dialog open={showConfirmation} onOpenChange={setShowConfirmation}>
+        <DialogContent className="bg-card border-border max-w-2xl">
+          <div className="text-center py-8">
+            <PartyPopper className="h-24 w-24 text-primary mx-auto mb-6" />
+            <h2 className="text-4xl font-bold mb-6">
+              <span className="text-foreground">Félicitations ! </span>
+              <span className="text-primary">🎉</span>
+            </h2>
+            <p className="text-xl text-foreground/80 leading-relaxed">
+              Vous venez de rejoindre Naim FitZone, la zone où la transformation commence.
+            </p>
+          </div>
+        </DialogContent>
+      </Dialog>
 
       <Footer />
     </div>
