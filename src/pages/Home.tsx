@@ -2,7 +2,7 @@ import { Header } from "@/components/Header";
 import { Footer } from "@/components/Footer";
 import { Button } from "@/components/ui/button";
 import { ChevronLeft, ChevronRight } from "lucide-react";
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import heroGym from "@/assets/hero-gym.jpg";
 import heroTraining from "@/assets/hero-training.jpg";
 
@@ -34,6 +34,15 @@ const Home = () => {
     setCurrentSlide((prev) => (prev - 1 + heroSlides.length) % heroSlides.length);
   };
 
+  // Auto-play carousel
+  useEffect(() => {
+    const interval = setInterval(() => {
+      nextSlide();
+    }, 5000); // Change slide every 5 seconds
+
+    return () => clearInterval(interval);
+  }, [currentSlide]);
+
   return (
     <div className="min-h-screen">
       <Header />
@@ -44,11 +53,11 @@ const Home = () => {
         <img
           src={heroSlides[currentSlide].image}
           alt="Hero"
-          className="absolute inset-0 w-full h-full object-cover"
+          className="absolute inset-0 w-full h-full object-cover transition-opacity duration-1000"
         />
         
         <div className="relative z-20 container mx-auto px-4 h-full flex items-center">
-          <div className="max-w-3xl">
+          <div className="max-w-3xl animate-fade-in">
             <h1 className="text-5xl md:text-7xl font-bold mb-4 text-foreground">
               {heroSlides[currentSlide].title}
             </h1>
